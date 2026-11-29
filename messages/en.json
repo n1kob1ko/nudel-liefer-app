@@ -296,7 +296,8 @@
       },
       "vehicles": "Vehicles",
       "utilization": "Utilization",
-      "payments": "Payments"
+      "payments": "Payments",
+      "help": "Guide"
     },
     "planning": {
       "title": "Daily planning",
@@ -2349,6 +2350,40 @@
         "meta": "{count, plural, one {# delivery} other {# deliveries}} · since {date}",
         "filtered": "Only {name}",
         "showAll": "Show all"
+      }
+    },
+    "help": {
+      "title": "Guide",
+      "toc": "Contents",
+      "hint": "Good to know",
+      "open": "Open page",
+      "chat": {
+        "title": "Ask the help",
+        "reset": "Start over",
+        "intro": "Ask your question in your own words. The answer comes from this guide.",
+        "suggestionsLabel": "For example",
+        "suggestions": {
+          "s1": "How do I send the routes to the drivers?",
+          "s2": "A driver is sick. What do I do?",
+          "s3": "A customer brought the money to the office.",
+          "s4": "How do I add a new customer?"
+        },
+        "you": "You",
+        "helper": "Help",
+        "found": "This is in the guide:",
+        "nothing": "I cannot find anything about that in the guide. Try other words or look at the contents.",
+        "sources": "More on this:",
+        "thinking": "The help is writing …",
+        "errors": {
+          "failed": "The help cannot be reached right now. Please try again.",
+          "busy": "The help is busy right now. Please try again in a minute.",
+          "invalid": "The question is too long. Please make it shorter."
+        },
+        "retry": "Try again",
+        "label": "Your question",
+        "placeholder": "Your question …",
+        "send": "Ask",
+        "keys": "Enter sends, Shift + Enter starts a new line."
       }
     }
   },

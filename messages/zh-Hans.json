@@ -296,7 +296,8 @@
       },
       "vehicles": "车辆",
       "utilization": "工时利用率",
-      "payments": "收款"
+      "payments": "收款",
+      "help": "使用说明"
     },
     "planning": {
       "title": "每日规划",
@@ -2349,6 +2350,40 @@
         "meta": "{count, plural, other {# 次配送}} · 自 {date}",
         "filtered": "仅 {name}",
         "showAll": "显示全部"
+      }
+    },
+    "help": {
+      "title": "使用说明",
+      "toc": "目录",
+      "hint": "提示",
+      "open": "打开页面",
+      "chat": {
+        "title": "问帮助",
+        "reset": "重新开始",
+        "intro": "用你自己的话提问。回答来自这份使用说明。",
+        "suggestionsLabel": "例如",
+        "suggestions": {
+          "s1": "怎样把路线发送给司机？",
+          "s2": "有司机生病了，怎么办？",
+          "s3": "客户把钱送到了办公室。",
+          "s4": "怎样新建客户？"
+        },
+        "you": "你",
+        "helper": "帮助",
+        "found": "使用说明中有这些内容：",
+        "nothing": "使用说明中找不到相关内容。请换个说法，或查看目录。",
+        "sources": "更多内容：",
+        "thinking": "帮助正在回答……",
+        "errors": {
+          "failed": "帮助暂时无法使用，请再试一次。",
+          "busy": "帮助现在很忙，请一分钟后再试。",
+          "invalid": "问题太长，请简短一些。"
+        },
+        "retry": "再试一次",
+        "label": "你的问题",
+        "placeholder": "你的问题……",
+        "send": "提问",
+        "keys": "按 Enter 发送，按 Shift + Enter 换行。"
       }
     }
   },

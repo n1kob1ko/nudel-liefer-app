@@ -1,5 +1,6 @@
 import {
   BanknoteIcon,
+  BookOpenIcon,
   CalendarDaysIcon,
   CarFrontIcon,
   ClipboardListIcon,
@@ -24,6 +25,7 @@ export const ADMIN_SECTIONS = [
   "drivers",
   "utilization",
   "settings",
+  "help",
 ] as const;
 export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 
@@ -31,7 +33,8 @@ export type AdminSection = (typeof ADMIN_SECTIONS)[number];
 export const ADMIN_NAV_GROUPS = [
   { id: "operations", sections: ["dashboard", "planning", "orders", "payments"] },
   { id: "masterData", sections: ["customers", "products", "vehicles", "drivers"] },
-  { id: "system", sections: ["utilization", "settings"] },
+  // NUD-217: the guide with the help chat closes the menu.
+  { id: "system", sections: ["utilization", "settings", "help"] },
 ] as const satisfies ReadonlyArray<{
   id: "operations" | "masterData" | "system";
   sections: ReadonlyArray<AdminSection>;
@@ -51,6 +54,7 @@ export const ADMIN_NAV: ReadonlyArray<{ section: AdminSection; href: string; ico
   { section: "drivers", href: "/admin/drivers", icon: TruckIcon },
   { section: "utilization", href: "/admin/utilization", icon: GaugeIcon },
   { section: "settings", href: "/admin/settings", icon: SettingsIcon },
+  { section: "help", href: "/admin/help", icon: BookOpenIcon },
 ];
 
 /** The dashboard only matches exactly; other sections also match their sub-pages. */
