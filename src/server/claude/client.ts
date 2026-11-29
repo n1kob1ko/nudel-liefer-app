@@ -3,6 +3,7 @@ import type {
   BetaContentBlockParam,
   BetaImageBlockParam,
   BetaJSONOutputFormat,
+  BetaMessageParam,
 } from "@anthropic-ai/sdk/resources/beta/messages";
 
 /**
@@ -100,6 +101,16 @@ export type ClaudeRequest = {
   content: string | BetaContentBlockParam[];
   /** JSON schema the answer must follow; without it the answer is plain text. */
   jsonSchema?: BetaJSONOutputFormat["schema"];
+  /**
+   * Earlier turns of a conversation (the help chat, NUD-217), oldest first, before `content`. Each
+   * must alternate user / assistant and start with a user turn.
+   */
+  history?: ReadonlyArray<{ role: "user" | "assistant"; text: string }>;
+  /**
+   * Marks the system prompt for prompt caching. Worth it for a long, fixed system prompt that many
+   * requests share (the guide behind the help chat); the order reader's short prompt does not need it.
+   */
+  cacheSystem?: boolean;
 };
 
 export type ClaudeAnswer = {
@@ -130,8 +141,16 @@ export class ClaudeClient {
         max_tokens: MAX_TOKENS,
         betas: [FALLBACK_BETA],
         fallbacks: "default",
-        system: request.system,
-        messages: [{ role: "user", content: request.content }],
+        system: request.cacheSystem
+          ? [{ type: "text", text: request.system, cache_control: { type: "ephemeral" } }]
+          : request.system,
+        messages: [
+          ...(request.history ?? []).map((turn): BetaMessageParam => ({
+            role: turn.role,
+            content: turn.text,
+          })),
+          { role: "user", content: request.content },
+        ],
         output_config: {
           effort: this.effort,
           ...(request.jsonSchema

@@ -327,6 +327,13 @@ const MATRIX: Record<string, Row> = {
   "src/server/order-actions.ts#extractOrderDraftAction": adminAction("orders", async () =>
     (await import("./order-actions")).extractOrderDraftAction({ text: "2 Kiste Nudeln" }),
   ),
+  "src/server/help-actions.ts#askHelpAction": adminAction("help chat", async () =>
+    (await import("./help-actions")).askHelpAction({
+      question: "Wie sende ich die Routen?",
+      history: [],
+      locale: "de",
+    }),
+  ),
   "src/server/order-inbox-actions.ts#addInboxPhotosAction": adminAction("orders", async () =>
     (await import("./order-inbox-actions")).addInboxPhotosAction([
       "screenshots/00000000-0000-4000-8000-000000000001.jpg",

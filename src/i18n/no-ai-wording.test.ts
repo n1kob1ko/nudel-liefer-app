@@ -4,6 +4,8 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { getGuide, GUIDE_LOCALES, guideToText } from "@/lib/guide";
+
 /**
  * NUD-211, the owner's rule: the app never says "KI" / "AI". Reading an order from a photo is
  * "automatisch"; what matters to the office is that it is read, not how. Internal names (`ai`,
@@ -32,5 +34,12 @@ describe("no AI wording in the texts of the app (NUD-211)", () => {
     texts(messages, locale, all);
     expect(all.length).toBeGreaterThan(50);
     expect(all.filter(([, text]) => forbidden.test(text))).toEqual([]);
+  });
+});
+
+describe("no AI wording in the guide (NUD-217)", () => {
+  it.each(GUIDE_LOCALES)("%s", (locale) => {
+    const lines = guideToText(getGuide(locale)).split("\n");
+    expect(lines.filter((line) => FORBIDDEN[locale]!.test(line))).toEqual([]);
   });
 });

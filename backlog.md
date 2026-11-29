@@ -374,6 +374,7 @@ Read rule: `pick(text, locale)` returns the requested locale; if empty, the clos
 | NUD-212 | Day routes from the standing tours: the day plan sends them, no "Touren" tab | M2.8 | 209, 186, 043 | review |
 | NUD-215 | Notes of the client meeting, part 2: driver sees only the current stop, load sheet 1..x, debts tab, route per delivery | M2.8 | 212, 196 | review |
 | NUD-216 | Simulated delivery days: cash needs its amount, "zahlt bar" customers in the day plan, "Erhalten" asks for the rest | M2.8 | 215, 212, 196 | review |
+| NUD-217 | Guide page in the office with a help chat that answers from it | M2.8 | 212, 215, 216, 207 | review |
 | NUD-100 | AI screenshot extraction (review required) | M3 | 031 | superseded → NUD-150 |
 | NUD-101 | Recurring / standing orders | M3 | 032 | superseded → NUD-149 |
 | NUD-102 | Multiple drivers / tours per day | M3 | 043 | superseded → NUD-147 |
@@ -4225,6 +4226,19 @@ Quelle: Übergabe-Protokoll Kap. 7.2 („Abrechnungsexport", „Korrekturzeile",
 - [x] "Erhalten" asks for "Jetzt erhalten", prefilled with what is still open, and stores what the driver took plus that; the server refuses it when the stop's amount changed in between (`fromCents`, `changed`).
 - [x] de, en, zh-Hans; checked at 390 px and 1280 px.
 
+#### NUD-217 · Guide page in the office with a help chat that answers from it
+**Status:** review · **depends_on:** 212, 215, 216, 207 · Source: owner 2026-11-29 ("erstelle eine extra seite wo die komplette anleitung ist und erstelle ein chat bot sozusagen damit wenn fragen sind der kunde einfach den chat fragen kann").
+
+The picture guides of 14.11. and 28.11. were PDFs outside the app and partly outdated (tab "Touren", "Kommende Touren"). The customer needs one place in the app that explains today's flow and answers questions in his own words.
+
+**Acceptance criteria**
+- [x] Menu entry "Anleitung" (group System, `/admin/help`, admins only): the complete guide of the current flow in 11 chapters (start, customers, master data, orders, order photos, day planning, driver app, control, payments, utilization and settings, troubleshooting), numbered sections, steps as a numbered list, a contents card, a link to the page a section is about. Text only: no screenshots with customer data in the repository.
+- [x] The guide is data (`src/lib/guide/{de,en,zh-Hans}.ts`, same ids and order in every language, checked by `guide.test.ts`); button names are the ones of the message files. **A change of a flow updates the guide in the same PR.**
+- [x] Help chat beside the guide (from 1280 px sticky on the right, below on smaller screens first): question in own words, four example questions, the answer from the guide in plain words with numbered steps and up to three links to the sections it rests on (one tap jumps there, the section lights up once). Follow-up questions understand the earlier turns (last 12). Conversation kept per tab (`sessionStorage`), nothing stored on the server, the question is never logged.
+- [x] `askHelpAction` (admin only, zod limits): Claude through `ClaudeClient` (`ANTHROPIC_MODEL`, default Sonnet 5.5) with the guide as a cached system prompt and structured output (`answer`, `sections` from the guide's ids; unknown ids are dropped). Without `ANTHROPIC_API_KEY` (CI, local) a word search over the guide answers with links only. Quota → "ausgelastet", other errors → "nicht erreichbar" with "Noch einmal".
+- [x] No "KI" / "AI" in the guide or the chat (NUD-211; the help never calls itself so, checked for the guide in `no-ai-wording.test.ts`).
+- [x] de, en, zh-Hans; checked at 390 px and 1280 px; e2e `help.spec.ts`.
+
 ## 9. Decision log (append-only, one line per decision taken during implementation)
 
 | Date | Ticket | Decision | Reason |
@@ -4740,6 +4754,8 @@ Quelle: Übergabe-Protokoll Kap. 7.2 („Abrechnungsexport", „Korrekturzeile",
 | 2026-11-16 | NUD-215 | The driver's checklist lost its product totals; loading goes by the office's load sheet | The owner wants the driver to see only what the current customer gets, never a sum. |
 | 2026-11-27 | NUD-216 | A "zahlt bar" customer's day-plan order is always cash; an order the form made monthly is turned into cash when the day plan saves its amount, and sending refuses it without one | "Zahlt immer bar" means always; a standing order generates monthly orders, and the driver must never get a cash customer with nothing to collect. |
 | 2026-11-27 | NUD-216 | "Erhalten" adds the received cash to what the stop holds, guarded by the value the dialog started from | The office counts the money in its hand; a guarded write keeps a double tap or a late driver entry from counting it twice. |
+| 2026-11-29 | NUD-217 | The whole guide goes to Claude as a cached system prompt instead of a search index (RAG) | About 7k tokens fit easily; the model sees every section, and caching keeps repeated questions cheap. |
+| 2026-11-29 | NUD-217 | Without an API key the help points at sections found by word search and writes no words of its own | CI and local runs need no key, and a search can never say something the guide does not. |
 
 ## 10. Open questions for the client (do not block on these – use placeholders)
 

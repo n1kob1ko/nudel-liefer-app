@@ -296,7 +296,8 @@
         "system": "System"
       },
       "vehicles": "Fahrzeuge",
-      "payments": "Zahlungen"
+      "payments": "Zahlungen",
+      "help": "Anleitung"
     },
     "planning": {
       "title": "Tagesplanung",
@@ -2349,6 +2350,40 @@
         "meta": "{count, plural, one {# Lieferung} other {# Lieferungen}} · seit {date}",
         "filtered": "Nur {name}",
         "showAll": "Alle zeigen"
+      }
+    },
+    "help": {
+      "title": "Anleitung",
+      "toc": "Inhalt",
+      "hint": "Gut zu wissen",
+      "open": "Seite öffnen",
+      "chat": {
+        "title": "Frag die Hilfe",
+        "reset": "Neu beginnen",
+        "intro": "Stell deine Frage in eigenen Worten. Die Antwort kommt aus dieser Anleitung.",
+        "suggestionsLabel": "Zum Beispiel",
+        "suggestions": {
+          "s1": "Wie sende ich die Routen an die Fahrer?",
+          "s2": "Ein Fahrer ist krank. Was mache ich?",
+          "s3": "Ein Kunde hat das Geld ins Büro gebracht.",
+          "s4": "Wie lege ich einen neuen Kunden an?"
+        },
+        "you": "Du",
+        "helper": "Hilfe",
+        "found": "Das steht in der Anleitung:",
+        "nothing": "Dazu finde ich nichts in der Anleitung. Versuch es mit anderen Worten oder schau ins Inhaltsverzeichnis.",
+        "sources": "Mehr dazu:",
+        "thinking": "Die Hilfe schreibt …",
+        "errors": {
+          "failed": "Die Hilfe ist gerade nicht erreichbar. Bitte noch einmal versuchen.",
+          "busy": "Die Hilfe ist gerade ausgelastet. Bitte in einer Minute noch einmal versuchen.",
+          "invalid": "Die Frage ist zu lang. Bitte kürzer fassen."
+        },
+        "retry": "Noch einmal",
+        "label": "Deine Frage",
+        "placeholder": "Deine Frage …",
+        "send": "Fragen",
+        "keys": "Enter sendet, Umschalt + Enter macht eine neue Zeile."
       }
     }
   },
